@@ -1,5 +1,3 @@
-import * as THREE from 'three';
-
 const $ = (s) => document.querySelector(s);
 const starCount = $('#star-count');
 const levelEl = $('#level');
@@ -148,6 +146,7 @@ async function buildMeadow(){
   const host=$('#hero-scene');
   if(!host || reducedMotion || !('WebGLRenderingContext' in window)) return;
   try{
+    const THREE = await import('three');
     const renderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:'low-power'});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
     renderer.setSize(host.clientWidth,host.clientHeight,false);
