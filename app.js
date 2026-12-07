@@ -195,7 +195,7 @@ async function buildMeadow(){
       const r=host.getBoundingClientRect();
       pointer.x=((e.clientX-r.left)/r.width)*2-1;
       pointer.y=-((e.clientY-r.top)/r.height)*2+1;
-      nur.position.x=2.2+pointer.x*.35;
+      nur.position.x=2.2+pointer.x*.35;nur.material.rotation=pointer.x*.08;
     },{passive:true});
     host.addEventListener('click',()=>{
       for(let i=0;i<9;i++){
