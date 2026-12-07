@@ -86,6 +86,16 @@
 
     <section class="parent-area">
       <button class="parent-link" id="parent-open" type="button">For parents & grown-ups</button>
+      <dialog class="parent-gate" id="parent-gate" aria-labelledby="gate-title">
+        <form id="gate-form" method="dialog">
+          <h2 id="gate-title">Grown-up check</h2>
+          <p>Just a little check for the grown-ups. What is 3 + 2?</p>
+          <label for="gate-answer">Your answer</label>
+          <input id="gate-answer" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required>
+          <p class="gate-feedback" id="gate-feedback" role="status"></p>
+          <div class="gate-actions"><button class="small-button" value="cancel" type="button" id="gate-cancel">Not now</button><button class="primary-button" type="submit">Continue</button></div>
+        </form>
+      </dialog>
       <div class="parent-panel" id="parent-panel" hidden>
         <h2>Grown-up garden</h2>
         <p>Nur Meadows is designed for gentle, shared play. Voice hints are off by default. No ads, tracking accounts, or background music are included.</p>
