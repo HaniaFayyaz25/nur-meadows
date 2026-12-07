@@ -118,8 +118,22 @@ $('#guide-tip').addEventListener('click',()=>{
 });
 nurButton.addEventListener('click',()=>react('right','Assalamu alaikum, little explorer! I’m Nur. Shall we play?'));
 $('#parent-open').addEventListener('click',()=>{
-  const panel=$('#parent-panel'); panel.hidden=!panel.hidden;
-  if(!panel.hidden) panel.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'nearest'});
+  $('#gate-feedback').textContent='';
+  $('#gate-answer').value='';
+  $('#parent-gate').showModal();
+  $('#gate-answer').focus();
+});
+$('#gate-cancel').addEventListener('click',()=>$('#parent-gate').close());
+$('#gate-form').addEventListener('submit',(event)=>{
+  event.preventDefault();
+  if($('#gate-answer').value.trim()==='5'){
+    $('#parent-gate').close();
+    $('#parent-panel').hidden=false;
+    $('#parent-panel').scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'nearest'});
+  }else{
+    $('#gate-feedback').textContent='That answer did not match. Try again, grown-up.';
+    $('#gate-answer').select();
+  }
 });
 $('#reset-progress').addEventListener('click',()=>{
   if(window.confirm('Reset all learning stars on this device?')){
